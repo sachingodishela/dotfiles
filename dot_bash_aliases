@@ -1,4 +1,4 @@
-alias copilot="copilot --yolo"
+alias copilot="copilot --yolo --model gpt-6.3-astra --context long_context --reasoning-effort high"
 alias ch="chezmoi"
 
 # Function to unlock Bitwarden and set BW_SESSION in the current shell
