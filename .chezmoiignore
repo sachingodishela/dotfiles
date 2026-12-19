@@ -1,0 +1,7 @@
+{{ if not (and (eq .chezmoi.os "linux") (eq .chezmoi.arch "amd64")) -}}
+bin/nvim
+bin/vi
+bin/vim
+bin/java
+bin/javac
+{{ end -}}

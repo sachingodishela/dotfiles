@@ -118,6 +118,19 @@ require("lazy").setup({
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     dependencies = { "williamboman/mason.nvim" },
     config = function()
+      -- Eclipse removed the snapshot referenced by Mason's jdtls 1.64.0 entry.
+      require("mason-registry"):on("package:install:handle", function(handle)
+        local source = handle.package.spec.source
+        if source.id ~= "pkg:generic/eclipse/eclipse.jdt.ls@v1.64.0" then return end
+        local base = "https://download.eclipse.org/jdtls/"
+        local expired = base .. 'snapshots/jdt-language-server-{{ version | strip_prefix "v" }}-202610191322.tar.gz'
+        for _, download in ipairs(source.download or {}) do
+          local files = download.files
+          if files and files["jdtls.tar.gz"] == expired then
+            files["jdtls.tar.gz"] = base .. "milestones/1.64.0/jdt-language-server-1.64.0-202612071418.tar.gz"
+          end
+        end
+      end)
       require("mason-tool-installer").setup({
         ensure_installed = { "jdtls", "java-debug-adapter", "java-test" },
         auto_update = false,

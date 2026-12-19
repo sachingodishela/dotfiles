@@ -1,0 +1,15 @@
+{{ if and (eq .chezmoi.os "linux") (eq .chezmoi.arch "amd64") -}}
+[".local/opt/nvim-0.11.7"]
+    type = "archive"
+    private = true
+    url = "https://github.com/neovim/neovim/releases/download/v0.11.7/nvim-linux-x86_64.tar.gz"
+    checksum.sha256 = "38a7c6317f94503841096c00e8fde05ef04b9472fc9d7d62b6e033cecd6f7991"
+    stripComponents = 1
+
+[".local/opt/temurin-25.0.5.1+2"]
+    type = "archive"
+    private = true
+    url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+    checksum.sha256 = "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+    stripComponents = 1
+{{ end -}}
