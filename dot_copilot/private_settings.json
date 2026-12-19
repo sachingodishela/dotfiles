@@ -1,6 +1,3 @@
 {
-  "logLevel": "all",
-  "permissions": {
-    "disableBypassPermissionsMode": "enable"
-  }
+  "logLevel": "all"
 }

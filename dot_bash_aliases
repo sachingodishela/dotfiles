@@ -1,3 +1,7 @@
+if [[ ":$PATH:" != *":$HOME/bin:"* ]]; then
+    export PATH="$HOME/bin:$PATH"
+fi
+
 alias copilot="copilot --yolo --model gpt-6.3-astra --context long_context --reasoning-effort high"
 alias ch="chezmoi"
 
